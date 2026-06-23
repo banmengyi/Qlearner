@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: qlearner-postgres
+    environment:
+      POSTGRES_DB: qlearner
+      POSTGRES_USER: qlearner
+      POSTGRES_PASSWORD: qlearner
+    ports:
+      - "5432:5432"
+    volumes:
+      - qlearner_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qlearner -d qlearner"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  qlearner_pgdata:
